@@ -1,0 +1,40 @@
+/ {
+    chosen {
+        zephyr,bt-hci = &bt_hci_controller;
+    };
+
+    leds {
+        compatible = "gpio-leds";
+        led0: led_0 { gpios = <&gpio0 13 0>; };
+        led1: led_1 { gpios = <&gpio0 14 0>; };
+        led2: led_2 { gpios = <&gpio0 15 0>; };
+        led3: led_3 { gpios = <&gpio0 16 0>; };
+    };
+
+    buttons {
+        compatible = "gpio-keys";
+        button0: button_0 { gpios = <&gpio0 11 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>; };
+        button1: button_1 { gpios = <&gpio0 12 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>; };
+    };
+
+    aliases {
+        led0 = &led0;
+        led1 = &led1;
+        led2 = &led2;
+        led3 = &led3;
+        sw0 = &button0;
+        sw1 = &button1;
+    };
+};
+
+&gpio0 {
+    status = "okay";
+};
+
+&bt_hci_controller {
+    status = "okay";
+};
+
+&bt_hci_sdc {
+    status = "disabled";
+};
